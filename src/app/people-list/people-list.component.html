@@ -1,0 +1,17 @@
+<h2>Star Wars Characters</h2>
+    @if (peopleResponse$ | async; as response) {
+      @if (response.results.length > 0) {
+        <ul>
+          @for (person of response.results; track person.name) {
+            <li>
+              <strong>{{ person.name }}</strong> (Gender: {{ person.gender }}, Birth Year: {{ person.birth_year }})
+            </li>
+          }
+        </ul>
+        <p>Total characters found: {{ response.count }}</p>
+      } @else {
+        <p>No characters found.</p>
+      }
+    } @else {
+      <p>Loading Star Wars data...</p>
+    }
